@@ -1,4 +1,3 @@
-
 # Retail Sales Dashboard
 
 An interactive business analytics dashboard built with Python to analyze retail sales data and generate useful business insights.
@@ -39,8 +38,14 @@ The application supports retail transaction data containing invoice numbers, pro
 
 ## Installation
 
+Use Python 3.11 or 3.12. Clone the repository and create a virtual environment (macOS/Linux):
+
 ```bash
-pip install pandas numpy streamlit plotly openpyxl
+git clone https://github.com/rejan-isufi/retail-sales-dashboard.git
+cd retail-sales-dashboard
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ## Run the Application
@@ -48,6 +53,28 @@ pip install pandas numpy streamlit plotly openpyxl
 ```bash
 streamlit run app.py
 ```
+
+## Input and interpretation
+
+Run without an upload for a clearly labeled synthetic demo. For actual analysis, upload CSV or XLSX with columns `InvoiceNo`, `InvoiceDate`, `Description`, `Quantity`, `UnitPrice` and `Country`. Invalid or missing required values are excluded, along with nonpositive quantities and prices. Gross sales use the supplied currency and exclude returns. No cost or net-profit data is assumed. The sample data is not from a real client.
+
+## Repository structure
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Main application |
+| `requirements.txt` | Python dependencies |
+| `.gitignore` | Excludes local environments, data and secrets |
+| `tests/test_smoke.py` | Basic automated smoke tests |
+| `.github/workflows/tests.yml` | GitHub Actions test workflow |
+
+## Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The [Actions tab](https://github.com/rejan-isufi/retail-sales-dashboard/actions) shows automated test runs. Smoke tests check basic behavior, not production readiness.
 
 ## Future Improvements
 
